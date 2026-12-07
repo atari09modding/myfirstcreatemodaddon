@@ -22,6 +22,6 @@ public class ExampleEmptyingRecipeGen extends EmptyingRecipeGen {
             .withFluidOutputs(new FluidStack(Fluids.WATER, 1000)));
 
     public ExampleEmptyingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

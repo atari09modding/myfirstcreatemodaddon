@@ -17,7 +17,7 @@ public class ExamplePonderPlugin implements PonderPlugin {
 
     @Override
     public String getModId() {
-        return MyFirstCreateAddonMod.ID;
+        return MyFirstCreateAddonMod.MOD_ID;
     }
 
     @Override

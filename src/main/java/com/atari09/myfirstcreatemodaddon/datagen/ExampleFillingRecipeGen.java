@@ -22,6 +22,6 @@ public class ExampleFillingRecipeGen extends FillingRecipeGen {
             .output(Items.WATER_BUCKET));
 
     public ExampleFillingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

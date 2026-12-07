@@ -39,7 +39,7 @@ public class ExampleLangMerger {
      */
     public static void mergeInto(BiConsumer<String, String> consumer) {
         for (String partial : PARTIALS) {
-            String path = "assets/" + MyFirstCreateAddonMod.ID + "/lang/default/" + partial + ".json";
+            String path = "assets/" + MyFirstCreateAddonMod.MOD_ID + "/lang/default/" + partial + ".json";
             try (InputStream in = ExampleLangMerger.class.getClassLoader().getResourceAsStream(path)) {
                 if (in == null) {
                     MyFirstCreateAddonMod.LOGGER.error("Lang partial not found on the classpath: {}", path);

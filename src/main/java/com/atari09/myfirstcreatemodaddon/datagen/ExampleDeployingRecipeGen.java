@@ -22,6 +22,6 @@ public class ExampleDeployingRecipeGen extends DeployingRecipeGen {
             .output(ModItems.EXAMPLE_RESULT.get()));
 
     public ExampleDeployingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

@@ -20,6 +20,6 @@ public class ExampleCuttingRecipeGen extends CuttingRecipeGen {
             .duration(50));
 
     public ExampleCuttingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

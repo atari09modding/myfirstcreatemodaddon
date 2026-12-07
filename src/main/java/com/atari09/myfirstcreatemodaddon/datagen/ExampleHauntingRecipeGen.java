@@ -18,6 +18,6 @@ public class ExampleHauntingRecipeGen extends HauntingRecipeGen {
     GeneratedRecipe EXAMPLE = convert(ModItems.EXAMPLE_ITEM.get(), ModItems.EXAMPLE_RESULT.get());
 
     public ExampleHauntingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

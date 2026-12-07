@@ -19,6 +19,6 @@ public class ExampleWashingRecipeGen extends WashingRecipeGen {
             b -> b.require(Items.DIRT).output(ModItems.EXAMPLE_ITEM.get()));
 
     public ExampleWashingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

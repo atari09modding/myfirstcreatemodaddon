@@ -1,6 +1,7 @@
 package com.atari09.myfirstcreatemodaddon.block.entity;
 
 import com.atari09.myfirstcreatemodaddon.util.Lang;
+import com.atari09.myfirstcreatemodaddon.util.ModTags;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
@@ -16,7 +17,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -39,7 +42,19 @@ public class OreDuplicatorBlockEntity extends KineticBlockEntity implements IHav
 
     public OreDuplicatorBlockEntity(BlockEntityType<?> typeIn, BlockPos pos, BlockState state) {
         super(typeIn, pos, state);
-        inputInv = new SmartInventory(1, this).withMaxStackSize(1).forbidExtraction();
+        inputInv = new SmartInventory(1, this){
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                if(!stack.is(ModTags.Items.ORES)) return false;
+                return super.isItemValid(slot, stack);
+            }
+
+            @Override
+            public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if(isItemValid(slot,stack)) return super.insertItem(slot, stack, simulate);
+                return stack;
+            }
+        }.withMaxStackSize(1).forbidExtraction();
         inputInv.whenContentsChanged($ -> contentsChanged = true);
         outputInv = new SmartInventory(1,this).forbidInsertion().withMaxStackSize(64);
         itemCapability = new CombinedInvWrapper(inputInv, outputInv);
@@ -50,18 +65,18 @@ public class OreDuplicatorBlockEntity extends KineticBlockEntity implements IHav
     @Override
     public void tick() {
         super.tick();
-        int inc = 1;
+        int inc =(int) (Math.abs(getSpeed())/5);
         boolean success = !inputInv.getStackInSlot(0).is(ItemStack.EMPTY.getItem());
+
         if(progress>=maxprogress){
             progress = 0;
             success = tryOreDuplication();
 
         }
-        if(success){
+        if(success) {
             progress += inc;
             //System.out.println("progress: "+progress);
-        }
-
+        } else progress=0;
     }
 
     private boolean tryOreDuplication(){
@@ -108,7 +123,6 @@ public class OreDuplicatorBlockEntity extends KineticBlockEntity implements IHav
         tooltip.add(Component.literal("        ")
                 .append(Lang.translate(Lang.SU, draw).withStyle(ChatFormatting.AQUA)));
 
-
         boolean isEmpty = true;
 
         for (int i = 0; i < itemCapability.getSlots(); i++) {
@@ -124,8 +138,18 @@ public class OreDuplicatorBlockEntity extends KineticBlockEntity implements IHav
             isEmpty = false;
         }
 
-        if (isEmpty)
-            tooltip.remove(1);
+        if (isEmpty) tooltip.remove(1);
+
+        float progress_relative = (((float) progress)/((float) maxprogress));
+        //System.out.println(progress_relative);
+        String s = "Progress: §2";
+        for(int f = 0; f<50;f++){
+            if (f>=progress_relative*50) s = s+ "§r";
+            s = s+ "|";
+        }
+
+        CreateLang.text("").add(Component.literal(s))
+                .forGoggles(tooltip, 1);
 
         return true;
     }
@@ -135,7 +159,8 @@ public class OreDuplicatorBlockEntity extends KineticBlockEntity implements IHav
         return itemCapability;
     }
 
-
-
-
+    @Override
+    public float calculateStressApplied() {
+        return super.calculateStressApplied();
+    }
 }

@@ -22,6 +22,6 @@ public class ExampleCrushingRecipeGen extends CrushingRecipeGen {
             .duration(150));
 
     public ExampleCrushingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

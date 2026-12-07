@@ -20,6 +20,6 @@ public class ExampleMillingRecipeGen extends MillingRecipeGen {
             .duration(100));
 
     public ExampleMillingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

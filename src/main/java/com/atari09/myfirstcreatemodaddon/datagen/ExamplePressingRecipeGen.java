@@ -20,6 +20,6 @@ public class ExamplePressingRecipeGen extends PressingRecipeGen {
             .output(ModItems.EXAMPLE_ITEM.get()));
 
     public ExamplePressingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

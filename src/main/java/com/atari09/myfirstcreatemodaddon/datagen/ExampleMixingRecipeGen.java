@@ -24,6 +24,6 @@ public class ExampleMixingRecipeGen extends MixingRecipeGen {
             .requiresHeat(HeatCondition.HEATED));
 
     public ExampleMixingRecipeGen(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, MyFirstCreateAddonMod.ID);
+        super(output, registries, MyFirstCreateAddonMod.MOD_ID);
     }
 }

@@ -15,14 +15,14 @@ import net.minecraft.network.chat.MutableComponent;
  */
 public class Lang {
 
-    public static final String CREATIVE_TAB = "itemGroup." + MyFirstCreateAddonMod.ID;
+    public static final String CREATIVE_TAB = "itemGroup." + MyFirstCreateAddonMod.MOD_ID;
     public static final String GENERATOR_GENERATING = gui("example_generator.generating");
     public static final String KINETIC_CONSUMING = gui("example_kinetic.consuming");
     public static final String RPM = gui("rpm");
     public static final String SU = gui("su");
 
     private static String gui(String path) {
-        return "gui." + MyFirstCreateAddonMod.ID + "." + path;
+        return "gui." + MyFirstCreateAddonMod.MOD_ID + "." + path;
     }
 
     public static MutableComponent translate(String key, Object... args) {

@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -59,6 +60,18 @@ public class OreDuplicatorBlock extends RotatedPillarKineticBlock implements IBE
         oreDuplicatorBlockEntity.inputInv.forbidExtraction();
         return InteractionResult.SUCCESS;
 
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        BlockEntity be = level.getBlockEntity(pos);
+        if(!(be instanceof OreDuplicatorBlockEntity oreDuplicatorBlockEntity) || player.getMainHandItem().isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+
+
+        ItemStack remain = oreDuplicatorBlockEntity.inputInv.insertItem(0,player.getMainHandItem(),false);
+        player.setItemInHand(InteractionHand.MAIN_HAND,remain);
+
+        return ItemInteractionResult.SUCCESS;
     }
 
     static {

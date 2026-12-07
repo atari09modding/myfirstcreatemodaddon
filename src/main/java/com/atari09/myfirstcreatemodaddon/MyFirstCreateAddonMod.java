@@ -5,22 +5,10 @@ import java.util.concurrent.CompletableFuture;
 import com.atari09.myfirstcreatemodaddon.block.ModBlocks;
 import com.atari09.myfirstcreatemodaddon.block.entity.ModBlockEntityTypes;
 import com.atari09.myfirstcreatemodaddon.capabilities.ModCapabilities;
+import com.atari09.myfirstcreatemodaddon.datagen.*;
 import com.atari09.myfirstcreatemodaddon.display.ModDisplaySources;
 import com.atari09.myfirstcreatemodaddon.item.ModItems;
 import com.atari09.myfirstcreatemodaddon.ponder.ExamplePonderPlugin;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleCompactingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleCrushingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleCuttingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleDeployingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleEmptyingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleFillingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleLangMerger;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleHauntingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleMillingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleMixingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExamplePressingRecipeGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleSequencedAssemblyGen;
-import com.atari09.myfirstcreatemodaddon.datagen.ExampleWashingRecipeGen;
 import com.atari09.myfirstcreatemodaddon.util.ModCreativeModeTabs;
 import com.tterrag.registrate.providers.ProviderType;
 import net.createmod.ponder.foundation.PonderIndex;
@@ -32,21 +20,24 @@ import net.createmod.catnip.lang.FontHelper;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(MyFirstCreateAddonMod.ID)
+@Mod(MyFirstCreateAddonMod.MOD_ID)
 public class MyFirstCreateAddonMod {
-    public static final String ID = "myfirstcreatemodaddon";
-    public static final Logger LOGGER = LogManager.getLogger(ID);
+    public static final String MOD_ID = "myfirstcreatemodaddon";
+    public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
-    public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(ID)
+    public static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID)
             .setTooltipModifierFactory(item ->
                     new ItemDescription.Modifier(item, FontHelper.Palette.STANDARD_CREATE)
                             .andThen(TooltipModifier.mapNull(KineticStats.create(item)))
@@ -70,8 +61,12 @@ public class MyFirstCreateAddonMod {
         modBus.addListener(ModCapabilities::register);
     }
 
+    public static ResourceLocation res(String loc) {
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, loc);
+    }
+
     public static ResourceLocation asResource(String path) {
-        return ResourceLocation.fromNamespaceAndPath(ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
     private void onCommonSetup(FMLCommonSetupEvent event) {
@@ -106,7 +101,7 @@ public class MyFirstCreateAddonMod {
     private void registerPonderLang() {
         REGISTRATE.addDataGenerator(ProviderType.LANG, provider -> {
             PonderIndex.addPlugin(new ExamplePonderPlugin());
-            PonderIndex.getLangAccess().provideLang(ID, provider::add);
+            PonderIndex.getLangAccess().provideLang(MOD_ID, provider::add);
         });
     }
 
@@ -117,6 +112,7 @@ public class MyFirstCreateAddonMod {
     private void onGatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
         PackOutput output = generator.getPackOutput();
+        ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> registries = event.getLookupProvider();
 
         generator.addProvider(event.includeServer(), new ExampleSequencedAssemblyGen(output, registries));
@@ -131,5 +127,11 @@ public class MyFirstCreateAddonMod {
         generator.addProvider(event.includeServer(), new ExampleFillingRecipeGen(output, registries));
         generator.addProvider(event.includeServer(), new ExampleEmptyingRecipeGen(output, registries));
         generator.addProvider(event.includeServer(), new ExampleDeployingRecipeGen(output, registries));
+
+        BlockTagsProvider blockTagsProvider = new ModBlockTagProvider(output,registries,existingFileHelper);
+        generator.addProvider(event.includeServer(),blockTagsProvider);
+
+        ItemTagsProvider itemTagsProvider = new ModItemTagProvider(output,registries,blockTagsProvider.contentsGetter(),existingFileHelper);
+        generator.addProvider(event.includeServer(), itemTagsProvider);
     }
 }
